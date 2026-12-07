@@ -70,7 +70,7 @@ const AllTaskTable = (props) => {
   const ProjectDetails = useSelector((state) => state.getProjectDetails.data);
   const userDetails = useSelector((state) => state.fetchLoggedInUserData.data);
   const filterData = {
-    Status: ["incomplete", "annotated", "reviewed","super_checked","exported"],
+    Status: ["incomplete", "annotated", "reviewed","super_checked","exported","freezed"],
   };
   const [selectedFilters, setsSelectedFilters] = useState({
     task_status: [filterData.Status[0]],
