@@ -758,7 +758,9 @@ const OrganizationReports = () => {
               {
                 label: "Till Date",
                 range: () => ({
-                  startDate: new Date(Date.parse(OrganizationDetails?.created_at, 'yyyy-MM-ddTHH:mm:ss.SSSZ')),
+                  startDate: OrganizationDetails?.created_at
+                    ? new Date(OrganizationDetails.created_at)
+                    : new Date(),
                   endDate: new Date(),
                 }),
                 isSelected(range) {
@@ -774,7 +776,11 @@ const OrganizationReports = () => {
             moveRangeOnFirstSelection={false}
             months={2}
             ranges={selectRange}
-            minDate={new Date(Date.parse(OrganizationDetails?.created_at, 'yyyy-MM-ddTHH:mm:ss.SSSZ'))}
+            minDate={
+              OrganizationDetails?.created_at
+                ? new Date(OrganizationDetails.created_at)
+                : new Date()
+            }
             maxDate={new Date()}
             direction="horizontal"
           />
