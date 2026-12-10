@@ -50,9 +50,9 @@ const WorkspaceReports = () => {
   const UserDetails = useSelector((state) => state.fetchLoggedInUserData.data);
   const [selectRange, setSelectRange] = useState([
     {
-      startDate: new Date(
-        Date.parse(WorkspaceDetails?.created_at, "yyyy-MM-ddTHH:mm:ss.SSSZ")
-      ),
+      startDate: WorkspaceDetails?.created_at
+        ? new Date(WorkspaceDetails.created_at)
+        : new Date(),
       endDate: new Date(),
       key: "selection",
     },
@@ -740,12 +740,9 @@ const WorkspaceReports = () => {
                 {
                   label: "Till Date",
                   range: () => ({
-                    startDate: new Date(
-                      Date.parse(
-                        WorkspaceDetails?.created_at,
-                        "yyyy-MM-ddTHH:mm:ss.SSSZ"
-                      )
-                    ),
+                    startDate: WorkspaceDetails?.created_at
+                      ? new Date(WorkspaceDetails.created_at)
+                      : new Date(),
                     endDate: new Date(),
                   }),
                   isSelected(range) {
@@ -762,12 +759,9 @@ const WorkspaceReports = () => {
               months={2}
               ranges={selectRange}
               minDate={
-                new Date(
-                  Date.parse(
-                    WorkspaceDetails?.created_at,
-                    "yyyy-MM-ddTHH:mm:ss.SSSZ"
-                  )
-                )
+                WorkspaceDetails?.created_at
+                  ? new Date(WorkspaceDetails.created_at)
+                  : new Date()
               }
               maxDate={new Date()}
               direction="horizontal"
