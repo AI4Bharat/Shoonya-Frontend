@@ -42,6 +42,17 @@ import Skeleton from "@mui/material/Skeleton";
 import Preferedworkspace from "./prefered_workspace.jsx";
 
 const ProgressType = ["Annotation Stage", "Review Stage", "Super Check Stage", "All Stage"]
+
+// Falls back to today whenever `value` is missing or isn't a date the
+// native Date constructor can actually parse -- react-date-range's
+// Calendar derives year-dropdown bounds from minDate/maxDate via
+// getFullYear(), so an Invalid Date here becomes NaN math and crashes
+// with "RangeError: Invalid array length" deep inside its renderer.
+const getSafeDate = (value) => {
+  const parsed = value ? new Date(value) : new Date();
+  return isNaN(parsed.getTime()) ? new Date() : parsed;
+};
+
 const ITEM_HEIGHT = 38;
 const ITEM_PADDING_TOP = 0;
 const MenuProps = {
@@ -758,9 +769,7 @@ const OrganizationReports = () => {
               {
                 label: "Till Date",
                 range: () => ({
-                  startDate: OrganizationDetails?.created_at
-                    ? new Date(OrganizationDetails.created_at)
-                    : new Date(),
+                  startDate: getSafeDate(OrganizationDetails?.created_at),
                   endDate: new Date(),
                 }),
                 isSelected(range) {
@@ -776,11 +785,7 @@ const OrganizationReports = () => {
             moveRangeOnFirstSelection={false}
             months={2}
             ranges={selectRange}
-            minDate={
-              OrganizationDetails?.created_at
-                ? new Date(OrganizationDetails.created_at)
-                : new Date()
-            }
+            minDate={getSafeDate(OrganizationDetails?.created_at)}
             maxDate={new Date()}
             direction="horizontal"
           />

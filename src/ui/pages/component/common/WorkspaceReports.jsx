@@ -43,6 +43,16 @@ const ProgressType = [
   { name: "All Stage", value: "AllStage" },
 ];
 
+// Falls back to today whenever `value` is missing or isn't a date the
+// native Date constructor can actually parse -- react-date-range's
+// Calendar derives year-dropdown bounds from minDate/maxDate via
+// getFullYear(), so an Invalid Date here becomes NaN math and crashes
+// with "RangeError: Invalid array length" deep inside its renderer.
+const getSafeDate = (value) => {
+  const parsed = value ? new Date(value) : new Date();
+  return isNaN(parsed.getTime()) ? new Date() : parsed;
+};
+
 const WorkspaceReports = () => {
   const WorkspaceDetails = useSelector(
     (state) => state.getWorkspaceDetails.data
@@ -50,9 +60,7 @@ const WorkspaceReports = () => {
   const UserDetails = useSelector((state) => state.fetchLoggedInUserData.data);
   const [selectRange, setSelectRange] = useState([
     {
-      startDate: WorkspaceDetails?.created_at
-        ? new Date(WorkspaceDetails.created_at)
-        : new Date(),
+      startDate: getSafeDate(WorkspaceDetails?.created_at),
       endDate: new Date(),
       key: "selection",
     },
@@ -740,9 +748,7 @@ const WorkspaceReports = () => {
                 {
                   label: "Till Date",
                   range: () => ({
-                    startDate: WorkspaceDetails?.created_at
-                      ? new Date(WorkspaceDetails.created_at)
-                      : new Date(),
+                    startDate: getSafeDate(WorkspaceDetails?.created_at),
                     endDate: new Date(),
                   }),
                   isSelected(range) {
@@ -758,11 +764,7 @@ const WorkspaceReports = () => {
               moveRangeOnFirstSelection={false}
               months={2}
               ranges={selectRange}
-              minDate={
-                WorkspaceDetails?.created_at
-                  ? new Date(WorkspaceDetails.created_at)
-                  : new Date()
-              }
+              minDate={getSafeDate(WorkspaceDetails?.created_at)}
               maxDate={new Date()}
               direction="horizontal"
             />
