@@ -124,6 +124,13 @@ export default{
         "code": "gom",
         "label": "Konkani",
         "active": true
+      },
+      {
+        // Bhili has no transliteration model of its own; it is written in
+        // Devanagari, so it reuses the Marathi code for transliteration.
+        "code": "mr",
+        "label": "Bhili",
+        "active": true
       }
     ]
   }
