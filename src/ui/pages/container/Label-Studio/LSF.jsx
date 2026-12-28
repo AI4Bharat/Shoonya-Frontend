@@ -863,6 +863,10 @@ const LabelStudioWrapper = ({
           ) {
             temp = annotation.serializeAnnotation();
             if (annotations[i].annotation_type !== 1) continue;
+            // The backend refuses autosave for submitted (labeled) annotations,
+            // and a submitted task's status is "annotated", not "labeled", so
+            // the task_status check above does not catch it. Skip it here.
+            if (annotations[i].annotation_status === "labeled") continue;
             for (let i = 0; i < temp.length; i++) {
               if(temp[i].type === "relation"){
                 continue;
